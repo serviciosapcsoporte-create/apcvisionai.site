@@ -1,0 +1,197 @@
+PIPELINE SEO — APCVISIONAI.SITE — FASE P2 (PÁGINAS DE CAPTURA)
+Fecha: 2026-12-30
+Sitio: https://apcvisionai.site
+Repo: https://github.com/serviciosapcsoporte-create/apcvisionai.site (rama main)
+Deploy: GitHub Pages vía .github/workflows/deploy.yml (push a main)
+Commit P2: 1723a07
+Estado: desplegado y verificado en vivo
+
+----------------------------------------------------------------------
+1. OBJETIVO DE LA FASE P2
+----------------------------------------------------------------------
+Capturar la demanda real detectada en la auditoría SEO (autocomplete
+Google gl=co) alrededor de:
+  - marca: hikvision / dahua (conteo de personas)
+  - precio: "contador de personas precio", "contador de personas para tienda"
+  - costo: "cuánto cuesta un conteo de personas"
+
+Regla de posicionamiento: automatización, datos y eficiencia. NUNCA
+"empresa de seguridad", NUNCA lenguaje de miedo. Las cámaras son una
+herramienta, no el producto.
+
+----------------------------------------------------------------------
+2. CONTEXTO: P0 + P1 YA DESPLEGADOS (commit 8a1ee8a)
+----------------------------------------------------------------------
+P0 (medición):
+  - GA4 G-EWFDLTCM8R agregado a 15 páginas que no lo tenían (36/36 miden).
+    Consent Mode v2 + banner /js/cookies.js (cookie apc_consent).
+  - IndexNow activado: clave 5068b58caf7d422287b58c46a960e018.txt movida a
+    public/ (antes daba 404 en prod porque Vite no la copiaba).
+  - Sitemap actualizado.
+P1 (cadena de arqueo):
+  - 24 enlaces /arqueo-de-caja.html y 6 /arqueo.html re-apuntados a
+    /arqueo-dueños.html (landing real).
+  - /arqueo.html y /arqueo-de-caja.html ahora redirigen a la landing.
+  - arqueo-dueños.html ampliada de 343 a ~1.168 palabras, title/H1 con
+    "arqueo de caja con IA en Bogotá", 6 FAQ visibles, schema Service +
+    FAQPage, guías enlazadas y plantilla Excel enlazada.
+  - Plantilla Excel de arqueo enlazada desde home y desde 2 artículos.
+
+----------------------------------------------------------------------
+3. P2 EJECUTADO: 4 PÁGINAS NUEVAS
+----------------------------------------------------------------------
+Todas en public/ (Vite las copia a dist/), ~1.200 palabras cada una,
+6 FAQ visibles + FAQPage schema, BreadcrumbList + Service schema,
+GA4 con Consent Mode, canonical, hreflang es-CO, OG/Twitter.
+
+1) /conteo-de-personas-hikvision.html
+   Title: "Conteo de Personas Hikvision: Actívalo o Mejóralo | APC" (55)
+   Keywords: conteo de personas hikvision, camara hikvision conteo de
+   personas, configurar conteo de personas hikvision, nvr conteo de
+   personas hikvision, people counting hikvision.
+   Contenido: cómo revisar si el equipo trae people counting, límites del
+   conteo nativo, tabla comparativa vs YOLOv8 en Mini PC, 3 pasos, FAQ.
+
+2) /conteo-de-personas-dahua.html
+   Title: "Conteo de Personas Dahua: NVR, Cámaras y Alternativa | APC" (58)
+   Keywords: conteo de personas dahua, camara dahua conteo de personas,
+   nvr dahua conteo de personas, configurar conteo de personas dahua.
+   Contenido: cómo revisar si el Dahua trae people counting, límites,
+   comparativa vs YOLOv8, 3 pasos, FAQ. Redactado con cautela: funciones
+   varían según referencia y firmware.
+
+3) /contador-de-personas-precio.html
+   Title: "Contador de Personas: Precio en Colombia 2026 | APC VisionIA" (60)
+   Keywords: contador de personas precio, contador de personas para tienda,
+   contador de personas para locales comerciales, contador de personas para
+   negocio.
+   Contenido: 3 rutas de compra (sensor / conteo nativo / APC), tabla
+   comparativa, qué incluye y qué no incluye la mensualidad, 3 errores al
+   elegir por precio, FAQ. Precio APC: desde $290.000 COP/mes con PC en
+   comodato (dato ya publicado en el sitio). Sensor: $400.000–$800.000 por
+   equipo + instalación (referencia del artículo existente
+   sensor-vs-camara-yolo-costos-2026.html; se marca como referencia).
+
+4) /cuanto-cuesta-conteo-de-personas.html
+   Title: "¿Cuánto Cuesta un Conteo de Personas? Costos 2026 | APC" (55)
+   Keywords: cuanto cuesta un conteo de personas, costo conteo de personas,
+   precio sistema conteo de personas, cuanto vale un contador de personas.
+   Contenido: 3 caminos, desglose de 6 costos, costos ocultos, cómo estimar
+   en 4 pasos (ejemplo ilustrativo con 2 puertas, sin inventar resultados
+   de clientes), qué incluye el plan APC, FAQ.
+
+Notas editoriales:
+  - No se inventaron testimonios ni casos de clientes.
+  - No se inventaron precios: APC desde $290.000 COP/mes (ya publicado en
+    sistema-conteo-de-personas.html); sensor $400k–$800k (referencia del
+    artículo propio). Se aclara que el valor exacto se cierra en la demo.
+  - En el schema FAQ se limpió el HTML (<em>) a texto plano.
+
+----------------------------------------------------------------------
+4. ENLAZADO INTERNO Y SITEMAP
+----------------------------------------------------------------------
+- index.html:
+  * Franja "CONTESTA RÁPIDO:" con 4 enlaces a las nuevas páginas (debajo
+    del módulo de arqueo).
+  * Footer "ENLACES": + 4 enlaces con anchor descriptivo.
+- public/sistema-conteo-de-personas.html (hub):
+  * Nueva sección "Conteo de personas por marca y presupuesto" con 4
+    tarjetas antes de "SOLUCIONES RELACIONADAS".
+- Todas las páginas nuevas se enlazan entre sí (relacionados) y al hub,
+  al artículo sensor-vs-camara-yolo-costos-2026 y al home.
+- public/conteo-de-personas-hikvision.html: nav desktop y móvil con
+  "Costo" → /cuanto-cuesta-conteo-de-personas.html.
+- public/sitemap.xml: + 4 URLs (total 37) con lastmod 2026-12-30,
+  prioridades 0.9 (hikvision, dahua, precio) y 0.8 (cuanto-cuesta).
+
+----------------------------------------------------------------------
+5. PIPELINE REPRODUCIBLE (PASO A PASO)
+----------------------------------------------------------------------
+0) Insumos: auditoría SEO previa + autocomplete Google (gl=co, es) +
+   contenido y precios ya publicados en el sitio.
+
+1) Crear/editar HTML en D:\APC\Hosting APC\apcvisionai.site\public\
+   (el build de Vite copia public/ a dist/).
+   Plantilla de página: la de /conteo-de-personas-hikvision.html
+   (nav + hero + secciones + FAQ + CTA + relacionados + footer + GA4 +
+   scripts de reveal/menú/cookies).
+
+2) Enlazar desde home, hub y entre páginas (anchors descriptivos, no
+   "clic aquí"). Actualizar sitemap.xml con lastmod y prioridad.
+
+3) Build:
+     cd "D:\APC\Hosting APC\apcvisionai.site"
+     npm run build
+   (corre tailwind sobre public/assets/tw.css y vite build → dist/)
+
+4) Validación automática (script en temp):
+     C:\Users\pc\AppData\Local\Temp\opencode\apcvi_validate_p2.py
+   Verifica: title/desc, 1 solo H1, ~1.200 palabras, 6 FAQ visibles,
+   JSON-LD válido, GA4, canonical, enlaces rotos, sitemap.
+
+5) Commit y push:
+     git add -A
+     git commit -m "SEO P2: 4 paginas de captura ..."
+     git push origin main
+
+6) GitHub Actions "Deploy to GitHub Pages" debe terminar en success.
+   Verificar runs:
+     GET https://api.github.com/repos/serviciosapcsoporte-create/apcvisionai.site/actions/runs?per_page=2
+
+7) Verificación en vivo (script):
+     C:\Users\pc\AppData\Local\Temp\opencode\apcvi_livecheck_p2.py
+   Comprueba HTTP 200, palabras, FAQPage, JSON-LD, GA4, sitemap y links
+   desde home y hub en https://apcvisionai.site.
+
+8) IndexNow (Bing/Yandex/Seznam) para las URLs nuevas/cambiadas:
+     POST https://api.indexnow.org/indexnow
+     Content-Type: application/json; charset=utf-8
+     {
+       "host": "apcvisionai.site",
+       "key": "5068b58caf7d422287b58c46a960e018",
+       "keyLocation": "https://apcvisionai.site/5068b58caf7d422287b58c46a960e018.txt",
+       "urlList": [ ... URLs nuevas y modificadas ... ]
+     }
+   Respuesta esperada: HTTP 200.
+
+----------------------------------------------------------------------
+6. VERIFICACIÓN EN VIVO (2026-12-30)
+----------------------------------------------------------------------
+GitHub Actions run 1723a07: completed / success.
+conteo-de-personas-hikvision.html      200 | ~1.209 palabras | FAQ 6 | JSON-LD OK | GA4 OK
+conteo-de-personas-dahua.html          200 | ~1.236 palabras | FAQ 6 | JSON-LD OK | GA4 OK
+contador-de-personas-precio.html       200 | ~1.219 palabras | FAQ 6 | JSON-LD OK | GA4 OK
+cuanto-cuesta-conteo-de-personas.html  200 | ~1.219 palabras | FAQ 6 | JSON-LD OK | GA4 OK
+sitemap.xml                            200 | 37 URLs | 4 nuevas presentes
+home                                   200 | franja + footer con las 4 páginas
+hub (sistema-conteo-de-personas.html)  200 | bloque "POR MARCA Y PRESUPUESTO" + 4 links
+IndexNow                               HTTP 200 | 6 URLs enviadas (home, hub, 4 nuevas)
+
+----------------------------------------------------------------------
+7. PENDIENTE / SIGUIENTE
+----------------------------------------------------------------------
+- GSC: falta que Alejandro aporte la etiqueta <meta name="google-site-
+  verification"> (o la pegue en el <head> de index.html) para verificar
+  propiedad y enviar sitemap.xml. Bing Webmaster: importar desde GSC.
+- P3: verticales (restaurantes, supermercados, clínicas, eventos,
+  coworking, colegios).
+- P4: consolidar los 6 artículos YOLO delgados (238–386 palabras) en 3
+  páginas profundas de 1.000–1.400 palabras.
+- P5: home title/H1 (añadir "Bogotá", "cámaras que ya tienes", quitar
+  protagonismo a "YOLO") y diferenciar home vs Apc-Visionia.html.
+- Regla: NUNCA publicar sin aprobación explícita de Alejandro.
+
+----------------------------------------------------------------------
+8. ARCHIVOS TOCADOS EN P2
+----------------------------------------------------------------------
+Nuevos:
+  public/conteo-de-personas-hikvision.html
+  public/conteo-de-personas-dahua.html
+  public/contador-de-personas-precio.html
+  public/cuanto-cuesta-conteo-de-personas.html
+Modificados:
+  index.html
+  public/sistema-conteo-de-personas.html
+  public/sitemap.xml
+  public/assets/tw.css (regenerado por npm run build)
+  pipeline-seo-p2-2026-12-30.txt (este archivo)
