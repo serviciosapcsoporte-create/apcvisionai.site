@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conteo de Personas Dahua: NVR, Cámaras y Alternativa | APC</title>
+  <meta name="description" content="¿Tu NVR o cámara Dahua tiene conteo de personas? Cómo revisarlo, qué límites trae el conteo nativo y cómo lograr conteo por zona, mapa de calor y aforo en vivo.">
+  <meta name="keywords" content="conteo de personas dahua, camara dahua conteo de personas, nvr dahua conteo de personas, configurar conteo de personas dahua, people counting dahua, conteo de personas hikvision vs dahua, conteo por zona yolo">
+  <meta name="author" content="APC VisionIA">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Conteo de Personas Dahua: NVR, Cámaras y Alternativa | APC">
+  <meta property="og:description" content="Cómo revisar si tu Dahua trae conteo de personas, sus límites y cómo sumar mapa de calor, aforo en vivo y alertas sin cambiar de cámaras.">
+  <meta property="og:image" content="https://apcvisionai.site/imagenes/panel-analitico.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://apcvisionai.site/conteo-de-personas-dahua.html">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="APC VisionIA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conteo de Personas Dahua: NVR, Cámaras y Alternativa | APC">
+  <meta name="twitter:description" content="Cómo revisar si tu Dahua trae conteo de personas, sus límites y cómo sumar mapa de calor, aforo en vivo y alertas sin cambiar de cámaras.">
+  <link rel="canonical" href="https://apcvisionai.site/conteo-de-personas-dahua.html">
+  <link rel="alternate" href="https://apcvisionai.site/conteo-de-personas-dahua.html" hreflang="es-CO">
+  <link rel="icon" href="/imagenes/logo.webp" type="image/webp">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="stylesheet" href="/assets/tw.css">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    html { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-lime { box-shadow: 0 0 40px rgba(212,255,50,0.15), 0 0 80px rgba(212,255,50,0.07); }
+    .glow-lime-strong { box-shadow: 0 0 30px rgba(212,255,50,0.4); }
+    .reveal { opacity: 0; transform: translateY(14px); transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+  </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://apcvisionai.site/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Conteo de Personas Dahua",
+        "item": "https://apcvisionai.site/conteo-de-personas-dahua.html"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Conteo de Personas sobre cámaras Dahua",
+    "serviceType": "Conteo de personas y analítica de video",
+    "description": "Conteo de personas YOLOv8, mapa de calor y control de aforo en vivo sobre las cámaras Dahua que ya tienes, con PC en comodato e instalación en 48 horas.",
+    "provider": {
+      "@type": "Organization",
+      "name": "APC VisionIA",
+      "telephone": "+57-333-745-0634",
+      "email": "serviciosapcsoporte@gmail.com"
+    },
+    "areaServed": [
+      "Bogotá",
+      "Sabana de Bogotá"
+    ],
+    "url": "https://apcvisionai.site/conteo-de-personas-dahua.html"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Mi cámara o NVR Dahua tiene conteo de personas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende de la referencia y del firmware. Busca la referencia exacta de tu equipo y revisa en la ficha técnica las palabras people counting o conteo de personas. En el equipo, entra al menú de eventos o analítica de IA y busca People Counting o Conteo de personas. Si no aparece, ese modelo no trae la función de fábrica."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo activar el conteo de personas de mi NVR Dahua yo mismo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En los equipos compatibles la función se activa por canal dentro del menú de IA o eventos, y depende de la versión de firmware y de la cámara conectada. La ruta y los nombres cambian entre versiones; si tienes dudas, tu instalador puede confirmarlo en minutos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito una plataforma o licencia adicional para ver los reportes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende del equipamiento. Algunos equipos muestran conteos básicos en su menú local; para centralizar varias cámaras o sedes suele hacer falta una plataforma del fabricante y puede licenciarse aparte. Confírmalo con tu instalador según tu caso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El sistema de APC funciona con cámaras Dahua de cualquier referencia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, siempre que la cámara o el NVR expongan el flujo RTSP del video. Funciona con Dahua, Hikvision y otras marcas que ya tengas instaladas, sin cambiar de equipos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo tener el conteo Dahua y el mapa de calor al mismo tiempo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Puedes dejar activo el conteo nativo de tu Dahua y añadir sobre las mismas cámaras el mapa de calor por zona, el aforo en vivo, las alertas por WhatsApp y el Excel automático de APC VisionIA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta el conteo de personas con APC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Desde $290.000 COP al mes con PC en comodato, instalación en 48 horas y soporte en menos de 30 minutos. La demo en vivo con nuestra cámara no tiene costo y el valor exacto depende del número de cámaras y zonas."
+        }
+      }
+    ]
+  }
+]
+  </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWFDLTCM8R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+  if(/(?:^|;\s*)apc_consent=accepted/.test(document.cookie)){gtag('consent','update',{analytics_storage:'granted'});}
+  gtag('js', new Date());
+  gtag('config', 'G-EWFDLTCM8R');
+</script>
+</head>
+<body class="antialiased overflow-x-hidden bg-[#070A12] text-[#E2E8F0] selection:bg-apc-lime-400/30">
+
+  <!-- NAV -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 border-b border-white/[0.06] bg-[#070A12]/90 backdrop-blur-xl">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-8 h-[64px] flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-apc-lime glow-lime-strong"></div>
+        <span class="font-extrabold tracking-tight text-[17px]">APC VisionIA</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-white/60">
+        <a href="/sistema-conteo-de-personas.html" class="hover:text-white transition-colors">Sistema de conteo</a>
+        <a href="/conteo-de-personas-hikvision.html" class="hover:text-white transition-colors">Hikvision</a>
+        <a href="/conteo-de-personas-dahua.html" class="hover:text-white transition-colors">Dahua</a>
+        <a href="/contador-de-personas-precio.html" class="hover:text-white transition-colors">Precio</a>
+        <a href="/cuanto-cuesta-conteo-de-personas.html" class="hover:text-white transition-colors">Costo</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </div>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20la%20demo%20en%20vivo%20de%20conteo%20de%20personas%20y%20mapa%20de%20calor." target="_blank" rel="noopener" class="px-5 h-9 rounded-full bg-apc-lime text-black text-[13.5px] font-semibold hover:bg-apc-lime-hover transition-colors flex items-center">Demo en vivo</a>
+      </div>
+      <button id="menuBtn" aria-label="Abrir menú" class="lg:hidden w-9 h-9 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center">
+        <div class="space-y-1.5"><div class="w-4 h-[1.5px] bg-white"></div><div class="w-4 h-[1.5px] bg-white"></div><div class="w-4 h-[1.5px] bg-white"></div></div>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/[0.06] bg-[#070A12]/95 backdrop-blur-xl px-6 py-6 flex flex-col gap-5">
+      <a href="/sistema-conteo-de-personas.html" class="text-left text-white/70 text-[15px] mobile-link">Sistema de conteo</a>
+      <a href="/conteo-de-personas-hikvision.html" class="text-left text-white/70 text-[15px] mobile-link">Hikvision</a>
+      <a href="/conteo-de-personas-dahua.html" class="text-left text-white/70 text-[15px] mobile-link">Dahua</a>
+      <a href="/contador-de-personas-precio.html" class="text-left text-white/70 text-[15px] mobile-link">Precio</a>
+      <a href="/cuanto-cuesta-conteo-de-personas.html" class="text-left text-white/70 text-[15px] mobile-link">Costo</a>
+      <a href="#faq" class="text-left text-white/70 text-[15px] mobile-link">FAQ</a>
+      <a href="https://wa.me/573337450634" class="mt-2 px-5 h-11 rounded-full bg-apc-lime text-black font-semibold flex items-center justify-center">Demo en vivo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative min-h-[80vh] flex items-center justify-center py-32 px-6 text-center overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-70"></div>
+    <div class="absolute top-[-120px] left-[-80px] w-[480px] h-[480px] rounded-full bg-apc-lime-500/20 blur-[90px]"></div>
+    <div class="absolute bottom-[-160px] right-[-120px] w-[560px] h-[560px] rounded-full bg-indigo-600/20 blur-[90px]"></div>
+    <div class="relative max-w-4xl mx-auto">
+      <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold reveal">CONTEO POR MARCA · DAHUA</div>
+      <h1 class="mt-4 text-4xl md:text-6xl font-black tracking-tight text-white leading-[1.05] reveal">
+        Conteo de personas <span class="text-apc-lime">Dahua</span>: úsalo o súmale mapa de calor y aforo
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed reveal">
+        Tu cámara o NVR Dahua puede contar personas, pero el conteo nativo no siempre queda bien configurado y casi nunca te da <strong class="text-white">zonas, mapa de calor y aforo en vivo</strong>. Mira qué trae tu equipo y cuándo conviene sumar una capa de IA sobre las cámaras que ya tienes.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+        <a href="#cotizar" class="px-8 py-4 rounded-xl bg-apc-lime-400 text-[#070A12] font-bold hover:bg-apc-lime shadow-lg shadow-cyan-500/20 transition-all">Demo en vivo gratis</a>
+        <a href="#comparativa" class="px-8 py-4 rounded-xl border border-[rgba(255,255,255,0.08)] text-slate-300 font-semibold hover:bg-[#101728] hover:text-white transition-all">Ver comparativa</a>
+      </div>
+      <div class="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-500 reveal">
+        <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-apc-lime-400"></i> Sin comprar sensores</div>
+        <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-apc-lime-400"></i> Usa tus cámaras actuales</div>
+        <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-apc-lime-400"></i> Instalación 48 h en Bogotá</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 1. QUE TRAE DAHUA -->
+  <section id="que-trae" class="py-24 px-6 border-t border-[rgba(255,255,255,0.08)]/60">
+    <div class="mx-auto max-w-4xl">
+      <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold reveal">LO QUE YA TIENES EN CASA</div>
+      <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white reveal">¿Tu cámara o NVR Dahua trae conteo de personas?</h2>
+      <p class="mt-5 text-base md:text-lg text-slate-300 leading-relaxed reveal">
+        Dahua ofrece conteo de personas (<em>people counting</em>) en algunos de sus equipos con analítica de IA, tanto en cámaras como en NVR, según la referencia y el firmware. No está en todos los modelos. Estos tres pasos te ayudan a confirmarlo antes de invertir en otra cosa:
+      </p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] reveal">
+          <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">PASO 1</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Revisa la ficha técnica</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">Busca la referencia exacta de tu cámara o NVR y en su ficha las palabras <strong class="text-slate-300">people counting</strong> o <strong class="text-slate-300">conteo de personas</strong>. Si no aparece, ese equipo no lo trae de fábrica.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] reveal">
+          <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">PASO 2</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Mira el menú de IA</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">En el NVR o en la cámara entra al menú de <strong class="text-slate-300">eventos o analítica de IA</strong> y busca <em>People Counting</em> o Conteo de personas. La ruta cambia según el modelo y el firmware.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] reveal">
+          <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">PASO 3</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Confirma con tu instalador</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">Si el equipo está en un sitio de difícil acceso o no sabes la referencia, tu instalador puede verificar modelo, firmware y si hace falta una plataforma o licencia para reportes centralizados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUE DA Y QUE NO -->
+  <section class="py-24 px-6 bg-[#0A0F1E]">
+    <div class="mx-auto max-w-5xl">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">EL LÍMITE</div>
+        <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white">Qué te da el conteo nativo Dahua y qué se queda corto</h2>
+        <p class="mt-3 text-slate-400 leading-relaxed">El conteo nativo sirve para saber cuántas veces cruza alguien una línea. Para decidir horarios, layout y staffing de un local en Bogotá, normalmente hace falta más.</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] reveal">
+          <div class="text-sm font-semibold text-emerald-400">Lo que sí suele darte</div>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Conteo de entradas y salidas por línea o región en los equipos compatibles.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Reportes básicos por día o por mes en el equipo o en la plataforma del fabricante.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Alertas simples dentro del mismo ecosistema.</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Sin costo adicional si tu modelo ya incluye la función.</li>
+          </ul>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] reveal">
+          <div class="text-sm font-semibold text-amber-400">Donde se queda corto</div>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><i data-lucide="minus" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> Una sola línea o región por cámara: no muestra qué zonas del local se usan y cuáles están muertas.</li>
+            <li class="flex gap-2"><i data-lucide="minus" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> El conteo se degrada con aglomeración, pasos en grupo o una cámara mal angulada.</li>
+            <li class="flex gap-2"><i data-lucide="minus" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> Sin aforo en vivo con alerta por WhatsApp, sin reporte automático por correo y sin cruce con las ventas.</li>
+            <li class="flex gap-2"><i data-lucide="minus" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i> Los datos quedan repartidos entre equipos y solo aplica a equipos compatibles del mismo fabricante.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMPARATIVA -->
+  <section id="comparativa" class="py-24 px-6">
+    <div class="mx-auto max-w-5xl">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">COMPARATIVA</div>
+        <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white">Conteo Dahua nativo vs sistema YOLO sobre tu Mini PC</h2>
+      </div>
+      <div class="mt-10 overflow-x-auto reveal">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="text-slate-400 border-b border-[rgba(255,255,255,0.08)]">
+              <th class="py-3 pr-4 font-semibold">Criterio</th>
+              <th class="py-3 pr-4 font-semibold">Conteo Dahua nativo</th>
+              <th class="py-3 font-semibold text-apc-lime">APC VisionIA (YOLOv8 en tu local)</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr class="border-b border-[rgba(255,255,255,0.06)]"><td class="py-3 pr-4 font-semibold text-white">Qué mide</td><td class="py-3 pr-4">Entradas y salidas por línea o región</td><td class="py-3">Personas por zona, mapa de calor, aforo en vivo y tiempo de permanencia</td></tr>
+            <tr class="border-b border-[rgba(255,255,255,0.06)]"><td class="py-3 pr-4 font-semibold text-white">Cámaras</td><td class="py-3 pr-4">Solo equipos compatibles de la marca</td><td class="py-3">Las que ya tienes: Dahua, Hikvision u otra con RTSP</td></tr>
+            <tr class="border-b border-[rgba(255,255,255,0.06)]"><td class="py-3 pr-4 font-semibold text-white">Dónde vive el dato</td><td class="py-3 pr-4">En la cámara, el NVR o la plataforma del fabricante</td><td class="py-3">En la Mini PC local; funciona sin internet y sincroniza cuando hay red</td></tr>
+            <tr class="border-b border-[rgba(255,255,255,0.06)]"><td class="py-3 pr-4 font-semibold text-white">Reportes</td><td class="py-3 pr-4">Básicos, en el equipo o con plataforma licenciada aparte</td><td class="py-3">Dashboard en tiempo real, Excel automático por hora y alertas por WhatsApp</td></tr>
+            <tr class="border-b border-[rgba(255,255,255,0.06)]"><td class="py-3 pr-4 font-semibold text-white">Instalación</td><td class="py-3 pr-4">Configuración por cámara; depende del firmware</td><td class="py-3">48 horas en Bogotá y Sabana, sin obras</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-white">Costo</td><td class="py-3 pr-4">Ya pagado, con licencias según el caso</td><td class="py-3">Desde $290.000 COP/mes con PC en comodato</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-sm text-slate-500 reveal">Las funciones nativas de Dahua varían según referencia y firmware. Confirma siempre tu modelo en la ficha técnica o con tu instalador.</p>
+    </div>
+  </section>
+
+  <!-- 4. COMO FUNCIONA -->
+  <section id="como-funciona" class="py-24 px-6 grid-bg">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">CÓMO LO HACEMOS</div>
+        <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white">Suma mapa de calor y aforo sobre tus Dahua en 3 pasos</h2>
+        <p class="mt-3 text-slate-400">No cambias el NVR, no compras sensores y no dependes de una app de terceros.</p>
+      </div>
+      <div class="mt-16 grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] hover:border-apc-lime-400/30 transition-all reveal text-center">
+          <div class="size-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white grid place-items-center text-2xl font-black">1</div>
+          <h3 class="mt-6 text-xl font-bold text-white">Conectamos la Mini PC a tu red</h3>
+          <p class="mt-3 text-slate-400 leading-relaxed">Leemos el flujo RTSP de tus cámaras Dahua o de tu NVR. No tocamos la configuración con la que ya grabas.</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] hover:border-apc-lime-400/30 transition-all reveal text-center">
+          <div class="size-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white grid place-items-center text-2xl font-black">2</div>
+          <h3 class="mt-6 text-xl font-bold text-white">YOLOv8 cuenta personas por zona</h3>
+          <p class="mt-3 text-slate-400 leading-relaxed">Cada cámara se vuelve un contador de personas con cerca del 98% de precisión y un mapa de calor por franja horaria.</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-[#101728] border border-[rgba(255,255,255,0.08)] hover:border-apc-lime-400/30 transition-all reveal text-center">
+          <div class="size-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-white grid place-items-center text-2xl font-black">3</div>
+          <h3 class="mt-6 text-xl font-bold text-white">Recibes dashboard + Excel + alertas</h3>
+          <p class="mt-3 text-slate-400 leading-relaxed">Aforo en vivo, zonas muertas, alertas de WhatsApp cuando una zona se llena y Excel automático con el conteo por hora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6 border-t border-[rgba(255,255,255,0.08)]/60">
+    <div class="mx-auto max-w-4xl">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">FAQ · DAHUA</div>
+        <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white">Preguntas frecuentes</h2>
+      </div>
+      <div class="mt-12 space-y-4">
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿Mi cámara o NVR Dahua tiene conteo de personas?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">Depende de la referencia y del firmware. Busca la referencia exacta de tu equipo y revisa en la ficha técnica las palabras <em>people counting</em> o conteo de personas. En el equipo, entra al menú de eventos o analítica de IA y busca <em>People Counting</em> o Conteo de personas. Si no aparece, ese modelo no trae la función de fábrica.</p>
+        </details>
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿Puedo activar el conteo de personas de mi NVR Dahua yo mismo?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">En los equipos compatibles la función se activa por canal dentro del menú de IA o eventos, y depende de la versión de firmware y de la cámara conectada. La ruta y los nombres cambian entre versiones; si tienes dudas, tu instalador puede confirmarlo en minutos.</p>
+        </details>
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿Necesito una plataforma o licencia adicional para ver los reportes?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">Depende del equipamiento. Algunos equipos muestran conteos básicos en su menú local; para centralizar varias cámaras o sedes suele hacer falta una plataforma del fabricante y puede licenciarse aparte. Confírmalo con tu instalador según tu caso.</p>
+        </details>
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿El sistema de APC funciona con cámaras Dahua de cualquier referencia?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">Sí, siempre que la cámara o el NVR expongan el flujo RTSP del video. Funciona con Dahua, Hikvision y otras marcas que ya tengas instaladas, sin cambiar de equipos.</p>
+        </details>
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿Puedo tener el conteo Dahua y el mapa de calor al mismo tiempo?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">Sí. Puedes dejar activo el conteo nativo de tu Dahua y añadir sobre las mismas cámaras el mapa de calor por zona, el aforo en vivo, las alertas por WhatsApp y el Excel automático de APC VisionIA.</p>
+        </details>
+        <details class="group rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#101728] p-6 cursor-pointer reveal">
+          <summary class="flex items-center justify-between text-white font-semibold text-lg">¿Cuánto cuesta el conteo de personas con APC?<i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i></summary>
+          <p class="mt-4 text-slate-400 leading-relaxed">Desde $290.000 COP al mes con PC en comodato, instalación en 48 horas y soporte en menos de 30 minutos. La demo en vivo con nuestra cámara no tiene costo y el valor exacto depende del número de cámaras y zonas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cotizar" class="py-24 px-6 bg-[#0A0F1E]">
+    <div class="mx-auto max-w-5xl">
+      <div class="p-10 md:p-14 rounded-3xl bg-gradient-to-br from-[#101728] to-[#0A0F1E] border border-[rgba(255,255,255,0.08)] text-center reveal">
+        <div class="text-[11px] tracking-[0.2em] text-apc-lime font-semibold">DEMO EN VIVO SIN COSTO</div>
+        <h2 class="mt-3 text-3xl md:text-4xl font-black tracking-tight text-white">¿Tienes Dahua y quieres mapa de calor y aforo en vivo?</h2>
+        <p class="mt-4 text-slate-400 max-w-2xl mx-auto leading-relaxed">Llevamos cámara y PC de muestra a tu negocio en Bogotá y validamos en vivo el conteo, el mapa de calor y el aforo sobre tus propias cámaras Dahua. Si no te sirve, no hay compromiso.</p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://wa.me/573337450634?text=Hola%20APC%20VisionIA%2C%20quiero%20la%20demo%20en%20vivo%20de%20conteo%20de%20personas%20y%20mapa%20de%20calor."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-500 text-[#070A12] font-bold hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Agendar demo en vivo
+          </a>
+          <a href="tel:+573337450634" class="px-8 py-4 rounded-xl border border-[rgba(255,255,255,0.08)] text-slate-300 font-semibold hover:bg-[#101728] hover:text-white transition-all">+57 333 745 0634</a>
+        </div>
+        <p class="mt-6 text-xs text-slate-500">Respuesta en <strong class="text-slate-400">menos de 30 minutos</strong> en horario hábil. Bogotá y Sabana de Bogotá.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELACIONADOS -->
+  <section class="py-16 px-6 bg-[#0A0F1E] border-t border-[rgba(255,255,255,0.08)]/60">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-xl font-bold text-white">Sigue comparando</h2>
+      <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+        <a href="/sistema-conteo-de-personas.html" class="text-slate-300 hover:text-apc-lime underline underline-offset-4">Sistema de conteo de personas con YOLOv8</a>
+        <a href="/conteo-de-personas-hikvision.html" class="text-slate-300 hover:text-apc-lime underline underline-offset-4">Conteo de personas Hikvision: actívalo o mejóralo</a>
+        <a href="/contador-de-personas-precio.html" class="text-slate-300 hover:text-apc-lime underline underline-offset-4">Contador de personas: precio en Colombia</a>
+        <a href="/cuanto-cuesta-conteo-de-personas.html" class="text-slate-300 hover:text-apc-lime underline underline-offset-4">¿Cuánto cuesta un conteo de personas?</a>
+        <a href="/articulos/sensor-vs-camara-yolo-costos-2026.html" class="text-slate-300 hover:text-apc-lime underline underline-offset-4">Sensor de conteo vs cámara YOLO: costos 2026</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-14 bg-apc-footer border-t border-white/[0.06]">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-8 grid lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr] gap-10">
+      <div>
+        <div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-apc-lime"></div><span class="font-extrabold tracking-tight text-[16px]">APC VisionIA</span></div>
+        <p class="mt-3 text-[13px] leading-[1.6] text-white/50 max-w-[320px]">Sistema conteo de personas YOLO, mapa de calor y control de aforo para gyms y retail en Bogotá. Demo en vivo sin costo. PC en comodato.</p>
+        <div class="mt-4 flex gap-2"><span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] mono text-white/50">YOLOv8</span><span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] mono text-white/50">Bogotá</span></div>
+      </div>
+      <div>
+        <div class="text-[12px] font-semibold tracking-widest mono text-white/50">ENLACES</div>
+        <div class="mt-3 space-y-2 text-[13px] text-white/60">
+          <a href="/" class="block hover:text-white">Conteo YOLO</a>
+          <a href="/conteo-de-personas-hikvision.html" class="block hover:text-white">Conteo Hikvision</a>
+          <a href="/conteo-de-personas-dahua.html" class="block hover:text-white">Conteo Dahua</a>
+          <a href="/contador-de-personas-precio.html" class="block hover:text-white">Precio contador</a>
+          <a href="/cuanto-cuesta-conteo-de-personas.html" class="block hover:text-white">Cuánto cuesta</a>
+          <a href="/arqueo-dueños.html" class="block hover:text-white">Arqueo de caja</a>
+          <a href="/plantilla-excel-arqueo-caja.html" class="block hover:text-white">Plantilla Excel</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[12px] font-semibold tracking-widest mono text-white/50">CONTACTO</div>
+        <div class="mt-3 space-y-2 text-[13px] text-white/60">
+          <div>+57 333 745 0634</div>
+          <div>serviciosapcsoporte@gmail.com</div>
+          <div>Bogotá, Colombia — Cra 52c #39b-22</div>
+        </div>
+      </div>
+      <div class="text-[12px] text-white/50 leading-[1.6]">
+        <div>&copy; 2026 Servicios APC. Todos los derechos reservados.</div>
+        <div class="mt-1 mono">apcvisionai.site</div>
+        <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06]"><span class="w-1.5 h-1.5 rounded-full bg-apc-lime"></span> Web creada por dogweb.lat</div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/573337450634?text=Hola%20Alejandro%2C%20quiero%20la%20demo%20en%20vivo%20YOLO" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-apc-lime text-black flex items-center justify-center glow-lime-strong hover:scale-105 transition" aria-label="WhatsApp"><span class="text-[20px] font-bold">→</span></a>
+
+  <script>
+    document.querySelectorAll('.reveal').forEach(el => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      io.observe(el);
+    });
+    if (window.lucide) lucide.createIcons();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      function sync() { btn.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true'); }
+      sync();
+      btn.addEventListener('click', function () { menu.classList.toggle('hidden'); sync(); });
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () { menu.classList.add('hidden'); sync(); });
+      });
+    })();
+  </script>
+  <script src="/js/cookies.js"></script>
+</body>
+</html>
